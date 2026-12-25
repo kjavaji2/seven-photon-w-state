@@ -1,0 +1,15 @@
+Lean (version 4.8.0, aarch64-apple-darwin, commit df668f00e6c0, Release)
+Checking WBasic
+Checking WDouble
+Checking WSingle
+Try this: ring_nf
+Checking WPolar
+Checking WFrame
+Checking WDPair
+Checking WSPair
+Checking WCases
+Checking WMinimum
+WMin.seven_le {a : K} {n : ℕ} {M : S →ₗ[K] Fin n → K} (R : ℕ → Fin n → K) (ha : a ≠ 0) (h : Exact M (coeff R) a) : 7 ≤ n
+'WMin.seven_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS. Lower bound checked.
+Six factors: 96 full coefficient comparisons, including detector collisions.

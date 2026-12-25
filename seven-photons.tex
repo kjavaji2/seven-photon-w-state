@@ -1,0 +1,155 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm,top=25mm,bottom=25mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,xcolor,fancyhdr,hyperref}
+\definecolor{ink}{HTML}{122941}
+\definecolor{teal}{HTML}{00665D}
+\definecolor{rust}{HTML}{984522}
+\hypersetup{colorlinks=true,urlcolor=teal,citecolor=teal,linkcolor=teal,
+pdftitle={Seven single photons are necessary and sufficient for an exact heralded W state},
+pdfauthor={Karan Javaji (Boni)}}
+\pagestyle{fancy}\fancyhf{}
+\lhead{\small\sffamily\color{ink}BONI RESEARCH\quad / \quad QUANTUM OPTICS}
+\rhead{\small\sffamily\color{rust}PREPRINT\quad 25 DEC 2026}
+\lfoot{\small\sffamily\color{ink}\href{https://doi.org/10.5281/zenodo.25620820}{doi.org/10.5281/zenodo.25620820}\quad / \quad CC BY 4.0}
+\rfoot{\small\sffamily\thepage}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.53em}
+\renewcommand{\headrulewidth}{.3pt}
+\newcommand{\C}{\mathbb C}
+\newcommand{\W}{\mathcal W}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\sect}[1]{\par{\Large\bfseries\color{ink}#1}\par\smallskip}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\eqdef}{\mathrel{:=}}
+\begin{document}
+\raggedbottom
+\linespread{1.075}\selectfont
+{\LARGE\bfseries\color{ink} Seven single photons are necessary and\\[3pt]
+sufficient for an exact heralded W state\par}
+{\large\color{teal} Three dual-rail qubits in passive linear optics\par}
+{\sffamily\textbf{Karan Javaji}\quad Boni\quad\href{https://orcid.org/0009-0007-0694-5602}{ORCID 0009-0007-0694-5602}\par}
+\smallskip
+\lead{Abstract} Can six independent single photons prepare an exact three-photon W state while leaving the three qubits available for use? We prove that they cannot in fixed passive linear optics, even with arbitrarily many vacuum modes and photon-number-resolving detectors. At six inputs, a successful outcome would put the W cubic in a basis where its coefficients are complementary permanents. We exclude such a basis over the complex numbers by analysing the signal directions and two singular matrix combinations. Lean~4 checks this algebraic lower bound. The published construction of Chin, Karczewski and Kim supplies the matching upper bound.
+
+\sect{1\quad Setting and statement}
+Write $x_i,y_i$ for the creation variables of the two rails of qubit $i$. Up to normalisation the target is
+\[
+ W(x,y)=y_1x_2x_3+x_1y_2x_3+x_1x_2y_3 .
+\]
+Inject $n$ indistinguishable single photons in distinct inputs, with vacuum elsewhere. Apply a fixed passive interferometer and resolve the photon number in every output except six signal rails. Condition on a pattern of positive probability. The entire conditional state must be proportional to $W$. In particular, testing for one photon per pair by measuring the surviving photons is disallowed. Fixed output optics can be absorbed into the interferometer.
+
+\lead{Theorem 1} The least possible $n$ is seven. The lower bound holds for a single resolved pattern, including collisions, and for a set of patterns giving an exact pure target after the count record is forgotten.
+
+Indeed, a positive sum of rank-one operators supported on one line has every nonzero summand on that line. It suffices to exclude one successful pattern. Throughout we exclude entangled input resources, squeezing, nonlinear gates and adaptive intermediate operations. We make no optimality claim about success probability.
+
+\lead{Context} Chin, Karczewski and Kim give a $2N+1$-photon W construction~\cite{chin}. Singh et al.\ study polynomial infeasibility in heralding~\cite{singh}. General mode bounds~\cite{bart} and local controllability~\cite{fran} motivate the more specific question of exact reachability at the mode bound. Thripsuwan et al.\ describe a six-photon fidelity optimisation~\cite{trip}. A high fidelity alone does not certify an exact state with positive probability. Our theorem leaves approximate preparation open.
+
+\lead{Proof strategy} Six inputs would have to supply six independent linear signal forms. This leaves no freedom to project away an extra input coordinate. We exploit the resulting square-free cubic and the fact that the three photons in the detectors are precisely the complement of the three surviving input labels.
+
+\newpage
+\sect{2\quad Reduction to a complex tensor}
+For a cubic $F$, write its polar form as the coefficient of $abc$ in $F(au+bv+cw)$. Thus $\W(u,u,u)=6W(u)$ for the polar form $\W$ of $W$. Let $L_i$ be the part of input factor $i$ on the signal variables. Write $M u=(L_i(u))_{i=1}^n$. Before heralding the polynomial is
+\[
+  \prod_{i=1}^n \left(L_i+\sum_j D_{ji}d_j\right).
+\]
+Photon conservation requires $n\ge 3$. For a count vector $h$ of total $n-3$, stack $h_j$ copies of detector row $j$ into $R$. If $i,j,k$ are distinct, put $C_{ijk}=\per R_{[n]\setminus\{i,j,k\}}$ using the indicated columns. Otherwise put $C_{ijk}=0$. Each assignment of the measured photons occurs $\prod_j h_j!$ times in this permanent. Up to that common constant, the polar form after extraction is
+\[
+   \sum_{i,j,k} C_{ijk}(M u)_i(M v)_j(M w)_k=\lambda\W(u,v,w),
+   \qquad \lambda\ne0. \tag{1}
+\]
+The equality is the condition for exact success. The sum includes all six orders of each surviving triple. The detector normalisation also contributes only a common factor. We relax $M,R$ to arbitrary complex arrays.
+
+\lead{Rank} The three derivatives in the $y_i$ directions give distinct $x_jx_k$. The three $x_i$ derivatives have disjoint supports in the mixed monomials. Thus $\W(u,\cdot,\cdot)=0$ forces $u=0$. Equation (1) makes $M$ injective, so $n\ge6$. With six inputs let $P_i=M^{-1}e_i$ and let $D_i$ now denote the three-entry column of $R$ after dividing the first row by $\lambda$. With $T(a,b,c)=\per[a\ b\ c]$ we obtain
+\[
+ \W(P_i,P_i,\cdot)=0,\qquad
+ \W(P_i,P_j,P_k)=T(D_l,D_m,D_t) \tag{2}
+\]
+for each permutation $(i,j,k,l,m,t)$ of the six indices.
+
+\lead{Signal directions} Write $P=(a,b)$ in $x,y$ coordinates. Reading off the coefficients in $\W(P,P,\cdot)=0$ gives
+\[
+ a_j a_k=0,\qquad a_j b_k+a_k b_j=0 \quad(j\ne k).
+\]
+Thus $P$ is pure $y$, or has a nonzero $x_i$ component and belongs to the two-dimensional rail space $E_i=\spn(x_i,y_i)$, where we identify coordinate directions with their labels. All three $x_i$ must occur. Each occurs at most twice. If $P\in E_i$ has nonzero $x_i$ component, the radical of $\W(P,\cdot,\cdot)$ is precisely $E_i$. For example, for $i=1$, testing against $y_2,y_3$ forces the other two $x$ components to vanish, then testing against $x_2,x_3$ kills their $y$ components. Two pure $y$ directions also pair to zero against every third argument.
+
+\lead{Detector fact} If $z,r\in\C^3$ are independent and $T(z,r,\cdot)=0$, they span a coordinate plane. Choose a nonzero two-row minor and relabel it as rows 1 and 2. Then $z_1r_3+z_3r_1=z_2r_3+z_3r_2=0$ forces $z_3=r_3=0$.
+
+\newpage
+\sect{3\quad Excluding six inputs}
+We use the same labels for basis indices and their detector columns. The corresponding signal direction is denoted by $P$ with a subscript.
+
+\lead{Case A. Each $x_i$ occurs once} Label the three columns $a,b,c$ in order, and the pure ones $d,e,f$. The latter three signal directions form a basis of the $y$ space. By (2), evaluation of
+\[
+ x\longmapsto \big(T(e,f,x),\,T(f,d,x),\,T(d,e,x)\big)
+\]
+on $a,b,c$ gives an invertible matrix. Its first column consists of the $y_1$ components of $P_d,P_e,P_f$ multiplied by the two nonzero $x$ components of $P_b,P_c$, and similarly for the other columns. Thus $a,b,c$ form a basis and $d,e$ are independent. Also $T(a,b,c)=0$ and all three forms $T(a,b,\cdot)$, $T(b,c,\cdot)$, $T(c,a,\cdot)$ kill $d,e$.
+
+If all three forms were nonzero, their kernels would coincide with $\spn(d,e)$. Since each kills the remaining basis vector, all of $a,b,c$ would lie in this plane. Hence say $T(a,b,\cdot)=0$. By the detector fact, $a,b$ span the first two coordinate axes after permutation, and $c_3\ne0$. For $q=d,e$, the conditions $T(c,q,a)=T(c,q,b)=0$ now imply
+\[
+ c_3 q_1+c_1q_3=c_3 q_2+c_2q_3=0 .
+\]
+Both $d,e$ lie on a single line, a contradiction.
+
+\lead{Case B. Some $x_i$ occurs twice} Write $u,p$ for that pair, so $P_u,P_p$ span $E_i$. Among the remaining four directions choose $P_v,P_w$ with $\W(P_v,P_w,\cdot)=0$. This is possible by grouping them into pure $y$ and the two remaining $x$ types. Call the final pair $z,r$. Complementation gives
+\begin{align*}
+ T(u,p,z)=T(u,p,r)&=T(v,w,z)=T(v,w,r)=0,\\
+ T(z,r,u)=T(z,r,p)&=T(z,r,v)=T(z,r,w)=0 .
+\end{align*}
+For $q=su+tp$, set $H=sP_p+tP_u$ and let $\ell(s,t)$ be its $x_i$ component. Both coefficients of $\ell$ are nonzero. Define
+\[
+ B(q)=\begin{pmatrix}T(q,v,z)&T(q,v,r)\\T(q,w,z)&T(q,w,r)\end{pmatrix}.
+\]
+For instance $T(q,v,z)=\W(H,P_w,P_r)$. The interchange of $u,p$ in $H$ comes from taking complements. Two consequences of the signal equations will be useful.
+
+\lead{Regularity} If $\ell(s,t)\ne0$, $B(q)$ is invertible. Indeed, by (2) the rows represent $P_w,P_v$ and the columns $P_r,P_z$ in the form $\W(H,\cdot,\cdot)$, in reversed order. A left null vector gives a combination of $P_w,P_v$ pairing to zero with $P_r,P_z$. It already pairs to zero with $P_w,P_v$ by their choice and with $P_u,P_p$ by the radical calculation. It belongs to $E_i$, so both coefficients vanish.
+
+\newpage
+\sect{4\quad The two singular combinations}
+\lead{Separation} If $T(q,b,c)=0$ for every pair of distinct labels $b,c$ from $v,w,z,r$, then $s=t=0$. Indeed, (2) implies $\W(H,\cdot,\cdot)$ vanishes on all pairs of the four remaining signal directions. Its diagonal entries there vanish by the repeated-index equation. Any entry involving $P_u$ or $P_p$ vanishes since $H$ belongs to the same rail space. Nondegeneracy gives $H=0$.
+
+Apply regularity to $u$ and $p$. In particular $v,w$ and $z,r$ are independent pairs. If $T(z,r,\cdot)$ is nonzero, its kernel is the plane spanned by $v,w$ and contains $p$. But $T(u,p,z)=T(u,p,r)=0$, so $p$ supplies a left null vector for $B(u)$. This is impossible since $B(p)$ invertible implies $p\ne0$.
+
+Thus $T(z,r,\cdot)=0$. We may arrange $z_3=r_3=0$ by the detector fact. Use bars for projection on the first two coordinates, without complex conjugation. The zero entries above imply
+\[
+ u_3\bar p+p_3\bar u=0,\qquad v_3\bar w+w_3\bar v=0.
+\]
+For any $q$ in the coordinate plane, $T(q,b,c)=b_3(q_1c_2+q_2c_1)$ when $c=z,r$. Hence $B(q)$ is singular there, so $u_3p_3\ne0$. Form two column combinations
+\[
+ q_-=p_3u-u_3p,\qquad q_+=p_3u+u_3p .
+\]
+The first lies in the plane. If both $v,w$ lay in it, all six tests in the separation statement would vanish for $q_-$. Therefore at least one of $v_3,w_3$ is nonzero and $\bar v,\bar w$ are dependent. The first two coordinates of $q_+$ vanish, so the two rows of $B(q_+)$ are dependent as well. Regularity forces
+\[
+ \ell(p_3,-u_3)=\ell(p_3,u_3)=0.
+\]
+The coefficient pairs are independent. This contradicts $\ell\ne0$ and completes the six-input exclusion. No independence assumption was placed on the detector rows.
+
+\medskip
+\sect{5\quad Why the bound is sharp}
+Chin, Karczewski and Kim~\cite{chin} give a passive scheme with $2N+1$ single-photon inputs. Their Appendix~C exhibits a fixed detection outcome with nonzero probability that heralds the $N$-qubit W state. Taking $N=3$ gives seven inputs. The two polarisations of a spatial mode are two orthogonal optical modes and can be relabelled as the two rails of a qubit. Keeping just the specified outcome requires no change of optical settings in response to the detectors. Thus seven inputs suffice in the setting of Section~1. This proves Theorem~1.\hfill$\square$
+
+\newpage
+\linespread{1}\selectfont
+\sect{6\quad What the formal proof checks}
+We use Lean~4.8.0 and Mathlib v4.8.0. The theorem \texttt{WMin.seven\_le} states that any exact identity of the form (1) with a nonzero scalar requires at least seven factors. Its quantifiers range over every complex linear signal map and every detector array. This includes the arrays arising from a passive interferometer. Allowing more general arrays only strengthens the impossibility result.
+
+\lead{Reading the specification} In \texttt{WMinimum.lean}, \texttt{per} computes a permanent recursively. The definition \texttt{coeff} assigns zero to a repeated signal index and uses the permanent on the complementary columns for each distinct triple. The definition \texttt{Exact} imposes the polar identity in all three arguments. The proof first obtains injectivity of the signal map, then uses the inverse in the six-dimensional case. It derives the basis equations (2) and rules them out by the two cases in Section~3 and the contradiction in Section~4.
+
+\lead{Independent check of the translation} A Python script directly multiplies six linear factors with a distinct signal variable in each. For 32 integer detector arrays it compares every resulting coefficient with the complementary-permanent formula for each of the three partitions of three detector counts. These 96 finite checks test the counting convention. The general optical reduction in Section~2 is a written argument.
+
+\lead{Scope} The Lean proof starts at (1). The conversion from optical states, the argument for accepting several patterns and the published upper bound are outside the formal proof. The theorem determines an ideal resource minimum. It gives no bound on experimental efficiency or fidelity at a specified success probability. This preprint has not been peer reviewed.
+
+\lead{Contributions} The author used AI to develop the argument, formalise the proofs, write and check the code, and prepare the manuscript.
+
+{\small
+\raggedright
+\begin{thebibliography}{5}
+\setlength\itemsep{1pt}
+\bibitem{chin} S. Chin, M. Karczewski and Y.-S. Kim. Heralded optical entanglement generation via the graph picture of linear quantum networks. \href{https://doi.org/10.22331/q-2024-12-18-1572}{Quantum \textbf{8}, 1572 (2024)}, Section 4.2, Figure 4 and Appendix C.
+\bibitem{singh} D. Singh et al. Rigorous no-go theorems for heralded linear-optical state generation tasks. \arx{2602.09495} (2026).
+\bibitem{bart} S. Bartolucci et al. Beyond fidelity. Resolving errors in photonic seed state generation. \arx{2610.26603} (2026), Appendix H.
+\bibitem{fran} T. Francalanci et al. Local controllability of heralded quantum linear optics. \arx{2606.19470} (2026).
+\bibitem{trip} T. Thripsuwan et al. \href{https://indico.global/event/16926/contributions/165070/}{Linear-optical scheme for the heralded generation of photonic W states}. AIP Congress, Sydney, poster 638 (2026). Conference abstract.
+\end{thebibliography}}
+\end{document}
